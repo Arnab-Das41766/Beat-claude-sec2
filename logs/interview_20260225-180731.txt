@@ -1,0 +1,7 @@
+USER: Introduce yourself and start the interview by asking for my introduction.
+ASSISTANT: Hi Aria from the hiring team. Thanks for joining today.
+
+Aria:
+Hi! I'm Aria from the hiring team at our company. Thanks for being here. So, can you give me a brief intro about yourself? Who are you, what do you like to do in your free time, and what got you into tech?
+USER: Hello.
+ASSISTANT: Hi! I'm Aria from the hiring team at our company. Thanks for being here today. So, can you give me a brief intro about yourself? Who are you, what do you like to do in your free time, and what got you into tech?

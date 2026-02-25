@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>Interview Report - You</title>
+<link href="https://fonts.googleapis.com/css2?family=Space+Mono:wght@400;700&family=Syne:wght@400;600;800&display=swap" rel="stylesheet"/>
+<style>
+  :root { --bg: #080c14; --surface: #0d1220; --surface2: #131929; --border: #1e2d45; --accent: #00c8ff; --accent2: #7b61ff; --text: #e2e8f0; --muted: #64748b; --green: #00ff9d; --yellow: #facc15; --red: #f87171; }
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  body { background: var(--bg); color: var(--text); font-family: 'Syne', sans-serif; min-height: 100vh; overflow-x: hidden; }
+  body::before { content: ''; position: fixed; inset: 0; background-image: linear-gradient(rgba(0,200,255,0.03) 1px, transparent 1px), linear-gradient(90deg, rgba(0,200,255,0.03) 1px, transparent 1px); background-size: 40px 40px; pointer-events: none; z-index: 0; }
+  .container { position: relative; z-index: 1; max-width: 1100px; margin: 0 auto; padding: 40px 24px 80px; }
+  .header { display: flex; justify-content: space-between; align-items: flex-start; margin-bottom: 48px; padding-bottom: 32px; border-bottom: 1px solid var(--border); animation: fadeDown 0.6s ease both; }
+  .header-left h1 { font-size: 2.2rem; font-weight: 800; background: linear-gradient(135deg, #00c8ff, #7b61ff); -webkit-background-clip: text; -webkit-text-fill-color: transparent; line-height: 1.1; }
+  .header-left .subtitle { color: var(--muted); font-family: 'Space Mono', monospace; font-size: 0.78rem; margin-top: 8px; letter-spacing: 0.05em; }
+  .rec-badge { padding: 10px 24px; border-radius: 4px; font-weight: 800; font-size: 0.9rem; letter-spacing: 0.1em; text-transform: uppercase; border: 2px solid #facc15; color: #facc15; box-shadow: 0 0 20px #facc1533; animation: pulse 2s infinite; }
+  @keyframes pulse { 0%, 100% { box-shadow: 0 0 20px #facc1533; } 50% { box-shadow: 0 0 35px #facc1566; } }
+  .overview-grid { display: grid; grid-template-columns: 200px 1fr; gap: 24px; margin-bottom: 32px; animation: fadeUp 0.6s 0.1s ease both; }
+  .score-ring-card { background: var(--surface); border: 1px solid var(--border); border-radius: 12px; display: flex; flex-direction: column; align-items: center; justify-content: center; padding: 32px 16px; }
+  .ring-wrap { position: relative; width: 120px; height: 120px; margin-bottom: 12px; }
+  .ring-wrap svg { transform: rotate(-90deg); }
+  .ring-bg { fill: none; stroke: var(--border); stroke-width: 8; }
+  .ring-fill { fill: none; stroke: url(#ringGrad); stroke-width: 8; stroke-linecap: round; stroke-dasharray: 326; stroke-dashoffset: 97; }
+  .ring-label { position: absolute; inset: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; }
+  .ring-label .num { font-family: 'Space Mono', monospace; font-size: 1.8rem; font-weight: 700; color: var(--accent); }
+  .ring-label .out { font-size: 0.7rem; color: var(--muted); }
+  .score-ring-card .label { font-size: 0.75rem; letter-spacing: 0.1em; text-transform: uppercase; color: var(--muted); }
+  .summary-card { background: var(--surface); border: 1px solid var(--border); border-radius: 12px; padding: 28px; display: flex; flex-direction: column; gap: 16px; }
+  .meta-row { display: flex; gap: 24px; flex-wrap: wrap; }
+  .meta-item { display: flex; flex-direction: column; gap: 4px; }
+  .meta-item .mk { font-size: 0.72rem; color: var(--muted); text-transform: uppercase; letter-spacing: 0.08em; }
+  .meta-item .mv { font-family: 'Space Mono', monospace; font-size: 0.9rem; color: var(--text); }
+  .summary-text { color: #94a3b8; font-size: 0.95rem; line-height: 1.7; }
+  .scores-section { margin-bottom: 32px; animation: fadeUp 0.6s 0.2s ease both; }
+  .section-title { font-size: 0.72rem; letter-spacing: 0.12em; text-transform: uppercase; color: var(--muted); margin-bottom: 16px; display: flex; align-items: center; gap: 8px; }
+  .section-title::after { content: ''; flex: 1; height: 1px; background: var(--border); }
+  .score-bars { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+  .score-bar-item { background: var(--surface); border: 1px solid var(--border); border-radius: 10px; padding: 18px 20px; }
+  .bar-header { display: flex; justify-content: space-between; margin-bottom: 10px; }
+  .bar-name { font-size: 0.85rem; font-weight: 600; }
+  .bar-num { font-family: 'Space Mono', monospace; font-size: 0.85rem; }
+  .bar-track { height: 6px; background: var(--border); border-radius: 99px; overflow: hidden; }
+  .bar-fill { height: 100%; border-radius: 99px; }
+  .two-col { display: grid; grid-template-columns: 1fr 1fr; gap: 24px; margin-bottom: 32px; animation: fadeUp 0.6s 0.3s ease both; }
+  .list-card { background: var(--surface); border: 1px solid var(--border); border-radius: 12px; padding: 24px; }
+  .list-card h3 { font-size: 0.85rem; font-weight: 600; margin-bottom: 16px; display: flex; align-items: center; gap: 8px; }
+  .dot-green { width: 8px; height: 8px; border-radius: 50%; background: var(--green); display: inline-block; }
+  .dot-red { width: 8px; height: 8px; border-radius: 50%; background: var(--red); display: inline-block; }
+  .list-card ul { list-style: none; display: flex; flex-direction: column; gap: 10px; }
+  .list-card li { font-size: 0.875rem; color: #94a3b8; padding-left: 16px; position: relative; line-height: 1.5; }
+  .list-card li::before { content: 'to'; position: absolute; left: 0; color: var(--accent); font-size: 0.75rem; }
+  .quotes-section { margin-bottom: 32px; animation: fadeUp 0.6s 0.4s ease both; }
+  .quotes-grid { display: flex; flex-direction: column; gap: 12px; }
+  blockquote { background: var(--surface); border: 1px solid var(--border); border-left: 3px solid var(--accent2); border-radius: 0 10px 10px 0; padding: 16px 20px; font-style: italic; color: #94a3b8; font-size: 0.9rem; line-height: 1.6; }
+  .transcript-section { animation: fadeUp 0.6s 0.5s ease both; }
+  .transcript-box { background: var(--surface); border: 1px solid var(--border); border-radius: 12px; padding: 24px; max-height: 420px; overflow-y: auto; display: flex; flex-direction: column; gap: 12px; }
+  .transcript-box::-webkit-scrollbar { width: 4px; }
+  .transcript-box::-webkit-scrollbar-thumb { background: var(--border); border-radius: 99px; }
+  .t-line { display: flex; flex-direction: column; gap: 4px; }
+  .t-role { font-size: 0.68rem; letter-spacing: 0.1em; text-transform: uppercase; font-family: 'Space Mono', monospace; }
+  .t-line.user .t-role { color: var(--accent); }
+  .t-line.assistant .t-role { color: var(--accent2); }
+  .t-text { font-size: 0.875rem; color: #94a3b8; line-height: 1.6; }
+  @keyframes fadeDown { from { opacity: 0; transform: translateY(-20px); } to { opacity: 1; transform: translateY(0); } }
+  @keyframes fadeUp { from { opacity: 0; transform: translateY(20px); } to { opacity: 1; transform: translateY(0); } }
+  @media (max-width: 700px) { .overview-grid, .score-bars, .two-col { grid-template-columns: 1fr; } .header { flex-direction: column; gap: 16px; } }
+</style>
+</head>
+<body>
+<div class="container">
+  <div class="header">
+    <div class="header-left"><h1>Interview Report</h1><div class="subtitle">SESSION · 20260225-195740 · ARIA AI RECRUITER</div></div>
+    <div class="rec-badge">Maybe</div>
+  </div>
+  <div class="overview-grid">
+    <div class="score-ring-card">
+      <div class="ring-wrap">
+        <svg width="120" height="120" viewBox="0 0 120 120">
+          <defs><linearGradient id="ringGrad" x1="0%" y1="0%" x2="100%" y2="100%"><stop offset="0%" stop-color="#00c8ff"/><stop offset="100%" stop-color="#7b61ff"/></linearGradient></defs>
+          <circle class="ring-bg" cx="60" cy="60" r="52"/>
+          <circle class="ring-fill" cx="60" cy="60" r="52"/>
+        </svg>
+        <div class="ring-label"><span class="num">70</span><span class="out">/100</span></div>
+      </div>
+      <span class="label">Overall Score</span>
+    </div>
+    <div class="summary-card">
+      <div class="meta-row">
+        <div class="meta-item"><span class="mk">Candidate</span><span class="mv">You</span></div>
+        <div class="meta-item"><span class="mk">Duration</span><span class="mv">300</span></div>
+        <div class="meta-item"><span class="mk">Date</span><span class="mv">20260225</span></div>
+      </div>
+      <div class="summary-text">The candidate seemed to have decent communication skills and technical knowledge. They were able to give a basic introduction about themselves but struggled with providing specific examples of their projects.</div>
+    </div>
+  </div>
+  <div class="scores-section">
+    <div class="section-title">Skill Breakdown</div>
+    <div class="score-bars">
+      <div class="score-bar-item"><div class="bar-header"><span class="bar-name">Communication</span><span class="bar-num" style="color:#00ff9d">80</span></div><div class="bar-track"><div class="bar-fill" style="width:80%;background:#00ff9d"></div></div></div>
+      <div class="score-bar-item"><div class="bar-header"><span class="bar-name">Technical Knowledge</span><span class="bar-num" style="color:#facc15">60</span></div><div class="bar-track"><div class="bar-fill" style="width:60%;background:#facc15"></div></div></div>
+      <div class="score-bar-item"><div class="bar-header"><span class="bar-name">Confidence</span><span class="bar-num" style="color:#facc15">70</span></div><div class="bar-track"><div class="bar-fill" style="width:70%;background:#facc15"></div></div></div>
+      <div class="score-bar-item"><div class="bar-header"><span class="bar-name">Problem Solving</span><span class="bar-num" style="color:#facc15">50</span></div><div class="bar-track"><div class="bar-fill" style="width:50%;background:#facc15"></div></div></div>
+      <div class="score-bar-item" style="grid-column:1/-1"><div class="bar-header"><span class="bar-name">Cultural Fit</span><span class="bar-num" style="color:#facc15">50</span></div><div class="bar-track"><div class="bar-fill" style="width:50%;background:#facc15"></div></div></div>
+    </div>
+  </div>
+  <div class="two-col">
+    <div class="list-card"><h3><span class="dot-green"></span> Strengths</h3><ul><li>Basic communication skills</li></ul></div>
+    <div class="list-card"><h3><span class="dot-red"></span> Areas to Improve</h3><ul><li>Difficulty providing specific examples of projects</li></ul></div>
+  </div>
+  <div class="quotes-section"><div class="section-title">Notable Quotes</div><div class="quotes-grid"><p style='color:#475569'>No notable quotes captured.</p></div></div>
+  <div class="transcript-section"><div class="section-title">Full Transcript</div><div class="transcript-box"><div class="t-line user"><span class="t-role">Candidate</span><span class="t-text">Introduce yourself and start the interview by asking for my introduction.</span></div>
+<div class="t-line assistant"><span class="t-role">Aria</span><span class="t-text"></span></div>
+<div class="t-line"><span class="t-text">Hello! I'm Aria from the hiring team. Thanks for joining today. Before we dive in, can you please give me a brief introduction about yourself? Let me know who you are and what you're passionate about.</span></div>
+<div class="t-line user"><span class="t-role">Candidate</span><span class="t-text">You</span></div>
+<div class="t-line assistant"><span class="t-role">Aria</span><span class="t-text"></span></div>
+<div class="t-line"><span class="t-text">Great, now that we know each other better, let's get started with the interview. I want to start by asking you about your projects. What have you worked on lately, and what are you proud of?</span></div>
+<div class="t-line user"><span class="t-role">Candidate</span><span class="t-text">Hello?</span></div>
+<div class="t-line assistant"><span class="t-role">Aria</span><span class="t-text"></span></div>
+<div class="t-line"><span class="t-text">No worries, let me rephrase that. Can you tell me about a project you've recently worked on, and what you enjoyed most about it?</span></div></div></div>
+</div>
+</body>
+</html>

@@ -1,0 +1,9 @@
+USER: Introduce yourself and start the interview by asking for my introduction.
+ASSISTANT: 
+Hello! I'm Aria from the hiring team. Thanks for joining today. Before we dive in, can you please give me a brief introduction about yourself? Let me know who you are and what you're passionate about.
+USER: You
+ASSISTANT: 
+Great, now that we know each other better, let's get started with the interview. I want to start by asking you about your projects. What have you worked on lately, and what are you proud of?
+USER: Hello?
+ASSISTANT: 
+No worries, let me rephrase that. Can you tell me about a project you've recently worked on, and what you enjoyed most about it?

@@ -1,0 +1,5 @@
+USER: Introduce yourself and start the interview by asking for my introduction.
+ASSISTANT: 
+Hello, I'm Aria from the hiring team. Thanks for joining today. Before we dive into your background and experience, can you tell me a little bit about who you are? What got you interested in technology and where did you study or work before we met today?
+USER: Hello, I am Ani Odebel, I will take care.
+ASSISTANT: Ani, that's great to meet you! Can you tell me a bit more about what got you into tech? How did you choose this field and why do you enjoy it? What motivated you to pursue a career in technology?

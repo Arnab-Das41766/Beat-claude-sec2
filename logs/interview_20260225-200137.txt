@@ -1,0 +1,6 @@
+USER: Introduce yourself and start the interview by asking for my introduction.
+ASSISTANT: Hey there, I'm Aria from the hiring team at our company! Thanks so much for joining us today. So tell me a bit about yourself. What's your name?
+USER: Hello.
+ASSISTANT: Hi! It's nice to meet you. Could you start by introducing yourself please?
+USER: Hello, my name is Zardandas, I am from Afazian University.  I am currently studying Bachelor of Computer Application.
+ASSISTANT: Nice to meet you, Zardandas! So tell me a bit about your background and why you're interested in tech?
