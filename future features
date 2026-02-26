@@ -1,0 +1,32 @@
+Great, let's plan everything properly before touching any code.
+Here's how I'd order all 6 features by dependency and difficulty:
+
+The Full Roadmap
+Feature 3 — Better Silence Detection       ← fix first, everything depends on audio
+Feature 1 — Interrupt / Barge-in           ← needs good silence detection to work
+Feature 2 — Filler Sounds While Thinking   ← parallel to barge-in, easy win
+Feature 4 — Dynamic Follow-up Questions    ← LLM logic, no audio dependency
+Feature 5 — Resume Parsing                 ← pre-interview setup
+Feature 6 — Pre-Interview Config UI        ← wraps resume parsing + settings
+Feature 7 — Autonomous Meet Joining        ← last, depends on everything working
+
+Feature 3 — Better Silence Detection
+Right now it's a flat 1.2 second timer. The plan is a two-stage detector. Stage one is a short pause buffer of around 1.5 seconds — if audio comes back within that window it continues recording. Stage two is a hard cutoff of 3 seconds of true silence. This stops Aria cutting the candidate off mid-thought when they pause to think.
+
+Feature 1 — Barge-in / Interrupt
+The plan is to run two threads simultaneously during playback. Thread one plays the audio through Piper as normal. Thread two monitors the microphone in the background. If the mic level crosses the silence threshold for more than 3 consecutive chunks, thread one gets killed immediately and thread two hands off the audio buffer to the transcription pipeline. The key challenge here is making the thread handoff clean so there's no audio overlap or crash.
+
+Feature 2 — Filler Sounds
+The plan is to pre-generate 4 or 5 short filler WAV files using Piper — things like "Hmm, right.", "Okay, let me think.", "Got it." — and store them in a fillers folder. The moment transcription finishes and the Ollama request is sent, immediately play a random filler. By the time the filler finishes, Ollama's response is usually ready. This kills the dead silence completely.
+
+Feature 4 — Dynamic Follow-ups
+Before sending the candidate's answer to Ollama for a response, we first send it to a separate lightweight Ollama call with a simple prompt — "Rate this answer: complete, vague, or wrong. Reply with just one word." Based on that, we either tell the main LLM to follow up or move on. This adds one extra LLM call per turn but it's fast on your GPU and makes the interview dramatically more natural.
+
+Feature 5 — Resume Parsing
+At startup, before the interview begins, we ask "Do you want to load a resume? Drop the PDF path here." We use pdfplumber to extract the text, then summarize it into a short candidate profile — name, skills, projects, experience. This gets injected into the system prompt so Aria knows exactly who she's talking to before saying hello.
+
+Feature 6 — Pre-Interview Config
+A simple Streamlit page that runs locally. Fields would be: candidate name, job role, difficulty level (easy / medium / hard), focus area (HR only / technical / mixed / DSA heavy), interview duration (15 / 30 / 45 mins), and resume upload. When you click Start Interview it writes a config JSON and launches voice_chat.py automatically. Clean, simple, no need for Flask.
+
+Feature 7 — Autonomous Meet Joining
+The plan is a separate script called meet_bot.py using Playwright. It takes a Meet link, opens Chrome with a specific profile that's already logged into your bot Google account, dismisses the camera/mic popups, clicks Join, and then mutes the real microphone so only CABLE In 16ch is heard by Meet. This runs in parallel with voice_chat.py — Meet bot handles the browser, voice_chat handles the conversation.
